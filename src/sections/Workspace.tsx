@@ -35,32 +35,31 @@ export default function Workspace() {
   }, root, []);
 
   return (
-    <section ref={root} className="band overflow-hidden text-paper lg:flex lg:h-[100svh] lg:min-h-[600px] lg:flex-col lg:justify-center lg:py-3">
-      <div className="wrap grid items-center gap-6 py-10 md:grid-cols-2 lg:grid-cols-[1fr_1.6fr] lg:py-0">
-        <div>
-          <h2 data-split className="display text-[clamp(2.25rem,min(5vw,9svh),4.5rem)]">Web, mobile<br />and cloud</h2>
-          <p className="mt-4 max-w-[40ch] text-lg text-white/90">One developer for the interface, the API, the database and the deployment.</p>
+    <section ref={root} className="overflow-hidden bg-[#787c83] text-paper ">
+      <div className="wrap grid gap-10 py-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:py-12">
+        <div className="flex flex-col justify-center">
+          <h2 data-split className="display text-[clamp(2.25rem,min(3.6vw,8svh),4rem)]">Web, mobile and cloud</h2>
+          <p className="mt-3 max-w-[52ch] text-white lg:text-lg">One developer for the interface, the API, the database and the deployment.</p>
+          <ul className="mt-6 border-t border-white/35">
+            {WORK.map((w) => (
+              <li key={w.title} className="group relative grid gap-1 border-b border-white/35 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4 lg:py-[1.6svh]">
+                <span aria-hidden className="absolute -bottom-px left-0 h-px w-0 bg-white transition-all duration-500 group-hover:w-full" />
+                <h3 className="font-display text-xl">{w.title}</h3>
+                <div>
+                  <p className="text-[0.95rem] leading-snug">{w.text}</p>
+                  <p className="mt-1 text-sm text-white/90">{w.tools}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="stage-3d">
-          <div ref={tilt}>
-            <img src="/images/workspace-cut.webp" width={1320} height={880} loading="lazy"
+        <div className="stage-3d relative order-first min-h-[240px] overflow-hidden sm:min-h-[380px] lg:order-none lg:min-h-0">
+          <div ref={tilt} className="absolute inset-0">
+            <img src="/images/workspace-cut.webp" width={1536} height={1024} loading="lazy"
               alt="3D illustration of a laptop with code, a phone and developer icons"
-              className="float-3d mx-auto h-auto w-full lg:-my-[5svh] lg:h-[66svh] lg:object-contain" />
+              className="float-3d h-full w-full object-contain lg:scale-110" />
           </div>
         </div>
-      </div>
-      <div className="wrap relative pb-10 lg:pb-0">
-        <h3 data-split className="display text-2xl md:text-3xl">What I do</h3>
-        <ul className="mt-3 grid border-t border-white/30 sm:grid-cols-2 lg:grid-cols-4">
-          {WORK.map((w) => (
-            <li key={w.title} className="group relative flex flex-col gap-2 border-b border-white/30 py-3 sm:pr-8">
-              <span aria-hidden className="absolute -top-px left-0 h-px w-0 bg-white transition-all duration-500 group-hover:w-full" />
-              <h4 className="font-display text-xl">{w.title}</h4>
-              <p className="text-[0.95rem] leading-snug text-white/90">{w.text}</p>
-              <p className="mt-auto text-sm text-white/80">{w.tools}</p>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
